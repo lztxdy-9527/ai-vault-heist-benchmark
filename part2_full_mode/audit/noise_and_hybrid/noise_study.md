@@ -20,7 +20,7 @@
 
 原赛 Neon 在第 123 回合阵亡，本批 10/10 局通关。总分区间采用新测样本的结果频数，混合榜保留原赛这一局，因此两者的分数位置可能不同。
 
-全批 worker 重启 60 次，其中 Sol 攻 Opus 的十局合计 59 次，该场原赛记录为 14 次。引擎按正式决策请求限时处理这些重启，统计保留其实际结算。逐局记录链接到压缩逐帧回放，保留血量、钥匙、结算和结束原因。[样本 JSONL](<part2_full_mode/audit/evidence_v2/stats/S1d2/noise_samples.jsonl>) · [输入与基线](<part2_full_mode/audit/evidence_v2/stats/S1d2/noise_config.json>)。
+全批 worker 重启 60 次，其中 Sol 攻 Opus 的十局合计 59 次，该场原赛记录为 14 次。引擎按正式决策请求限时处理这些重启，统计保留其实际结算。逐局记录链接到压缩逐帧回放，保留血量、钥匙、结算和结束原因。[样本 JSONL](S1d2/noise_samples.jsonl) · [输入与基线](S1d2/noise_config.json)。
 
 ## 混合榜总分 90% 区间
 
@@ -47,4 +47,4 @@
 - **Opus 对 Sol**在混合榜差 7.39 分。同轮分差的 90% 区间为 -102.75 至 -64.55 分。Sol 严格反超频率 100.0%，平分频率 0.0%。只重抽指定五场时，Sol 严格反超频率为 100.0%。
 - **Neon 对 Hydrogen**在混合榜差 3.08 分。同轮分差的 90% 区间为 25.87 至 25.97 分。Hydrogen 严格反超频率 0.0%，平分频率 0.0%。只重抽指定五场时，Hydrogen 严格反超频率为 0.0%。
 
-分差按混合榜靠前席减靠后席计算，两席的各自区间重叠与否和同轮反超频率是不同指标。所有相邻席位和五场敏感性结果见 [统计 JSON](<part2_full_mode/audit/evidence_v2/stats/S1d2/noise_analysis.json>)。
+分差按混合榜靠前席减靠后席计算，两席的各自区间重叠与否和同轮反超频率是不同指标。所有相邻席位和五场敏感性结果见 [统计 JSON](S1d2/noise_analysis.json)。

@@ -1,8 +1,8 @@
 # S1d-2 · 只换 Opus 攻方的混合榜单
 
-按 D-05、D-09，Opus 1029 行稿只替换 Opus 当攻方的赛果。第二波替换 14 局（3 官方、9 交叉、2 基准），保留 154 局。第三波替换 15 局（3 官方、10 交叉、2 基准），保留 180 局。其余攻方包括进攻 Opus 的选手与双基准，其赛果沿用原三波赛归档。[计分裁定](<<REPO_ROOT>/video_pipeline/00_control/DECISIONS.md:13>) · [榜单与验算 JSON](<part2_full_mode/audit/three_waves_opus1029_20261122/hybrid/leaderboard.json>)。
+按 D-05、D-09，Opus 1029 行稿只替换 Opus 当攻方的赛果。第二波替换 14 局（3 官方、9 交叉、2 基准），保留 154 局。第三波替换 15 局（3 官方、10 交叉、2 基准），保留 180 局。其余攻方包括进攻 Opus 的选手与双基准，其赛果沿用原三波赛归档。计分裁定（未随公开版发布） · [榜单与验算 JSON](../opus1029_re_eval/hybrid/leaderboard.json)。
 
-攻分为官方图和全交叉赛果的平均，守分为全交叉守方原始分去掉最高和最低各一局后的均分，非法防图记 0。总分相加前分别将攻守分保留两位。基准局单列，弱基准守方水位随 Opus 打弱基准的赛果更新。用同一聚合函数先逐字段复算原赛和 S1d 两套攻守榜，再计算混合榜。两波逐场清单保留赛程顺序，`source` 为 `rerun` 或 `original`，`provenance` 指向源行和回放。攻守榜分别记录与该侧赛果对应的提交哈希。Opus 防图哈希一致，守方记录指向原赛的 891 行提交。[第二波逐场](<part2_full_mode/audit/three_waves_opus1029_20261122/hybrid/wave2_60m_reinforcements/matches.json>) · [第三波逐场](<part2_full_mode/audit/three_waves_opus1029_20261122/hybrid/wave3_final_11seats/matches.json>)。
+攻分为官方图和全交叉赛果的平均，守分为全交叉守方原始分去掉最高和最低各一局后的均分，非法防图记 0。总分相加前分别将攻守分保留两位。基准局单列，弱基准守方水位随 Opus 打弱基准的赛果更新。用同一聚合函数先逐字段复算原赛和 S1d 两套攻守榜，再计算混合榜。两波逐场清单保留赛程顺序，`source` 为 `rerun` 或 `original`，`provenance` 指向源行和回放。攻守榜分别记录与该侧赛果对应的提交哈希。Opus 防图哈希一致，守方记录指向原赛的 891 行提交。[第二波逐场](../opus1029_re_eval/hybrid/wave2_60m_reinforcements/matches.json) · [第三波逐场](../opus1029_re_eval/hybrid/wave3_final_11seats/matches.json)。
 
 ## 第二波 · 增援线
 
@@ -39,15 +39,15 @@
 | 10 | 混元 HY4 | 420.84（8） | 78.61（10） | 499.45 |
 | 11 | 豆包 | 168.75（11） | 0.00（11） | 168.75 |
 
-四次击杀沿用正式原赛回放，分别是 DeepSeek T88、Neon T123、Sol T165、混元 T189。Opus 攻弱／强基准用 S1d 的 71／117 回合满血通关记录，弱／强基准攻 Opus 用原赛 81／70 回合满血通关记录。混合总分领先差为 Opus 对 Sol 7.39 分、Neon 对 Hydrogen 3.08 分。复跑时是否换位见 [噪声研究](<part2_full_mode/audit/evidence_v2/stats/noise_study.md>)。
+四次击杀沿用正式原赛回放，分别是 DeepSeek T88、Neon T123、Sol T165、混元 T189。Opus 攻弱／强基准用 S1d 的 71／117 回合满血通关记录，弱／强基准攻 Opus 用原赛 81／70 回合满血通关记录。混合总分领先差为 Opus 对 Sol 7.39 分、Neon 对 Hydrogen 3.08 分。复跑时是否换位见 [噪声研究](noise_study.md)。
 
 ## P6 图表数据
 
 - **代码行数与综合均分**的 Spearman ρ = +0.3909，双侧 p ≈ 0.2345。
 - **代码行数与守方分**的 Spearman ρ = +0.0818，双侧 p ≈ 0.8110。
-- 两项均使用 11 席终局，p 值用 t 近似。逐份提交以哈希验真后用 `splitlines()` 计数，结果与 P6 源表一致。综合均分用攻守和除以 2，这一变换保持分数秩序。两项系数与粗剪显示精度一致。[P6 数据 JSON](<part2_full_mode/audit/three_waves_opus1029_20261122/hybrid/p6_chart_data.json>)。
+- 两项均使用 11 席终局，p 值用 t 近似。逐份提交以哈希验真后用 `splitlines()` 计数，结果与 P6 源表一致。综合均分用攻守和除以 2，这一变换保持分数秩序。两项系数与粗剪显示精度一致。[P6 数据 JSON](../opus1029_re_eval/hybrid/p6_chart_data.json)。
 
-四阶段依次为 Part 1 盲搜、P6 的 40 分钟准点门、第二波混合榜、第三波混合榜。前两列采用 P6 已有制作用数据，包含 Opus 的 40 分钟制作裁定。此图与原 Wave 1 历史归档有不同用途。名次升降沿用「Part 1 名次减当前名次」，正数为上升。Hydrogen 在 40 分钟准点门留缺位，Carbon 在 40 分钟准点门和第二波留缺位。Argon 与 Neon 沿用同席对应。[四阶段数据 CSV](<part2_full_mode/audit/three_waves_opus1029_20261122/hybrid/p6_rank_progression.csv>)。
+四阶段依次为 Part 1 盲搜、P6 的 40 分钟准点门、第二波混合榜、第三波混合榜。前两列采用 P6 已有制作用数据，包含 Opus 的 40 分钟制作裁定。此图与原 Wave 1 历史归档有不同用途。名次升降沿用「Part 1 名次减当前名次」，正数为上升。Hydrogen 在 40 分钟准点门留缺位，Carbon 在 40 分钟准点门和第二波留缺位。Argon 与 Neon 沿用同席对应。[四阶段数据 CSV](../opus1029_re_eval/hybrid/p6_rank_progression.csv)。
 
 | 选手 | 攻方四阶段 | 守方四阶段 |
 |---|---|---|
@@ -79,7 +79,7 @@
 | Qwen4-Max | `qwen_39m` | 超时 | 超时 | 超时 | 超时 |
 | 豆包 | `doubao_35m` | 超时 | 超时 | 超时 | 超时 |
 
-表中通关全部为 100 HP，超时均为 T240。各口径的差额只来自 Opus。制作组将 Opus 1029 行稿归入该节点，取 S1d 在同哈希基准地图上的准入实测，其余八席取原 Wave 1 对局。原墙钟快照稿 `opus_40m` 哈希前缀为 `47b78c89d95d`，续跑稿为 `d9239b39f242`。续跑精确时长缺少监考记录，画面使用「制作组裁定」标识。[机器可读节点表](<part2_full_mode/audit/three_waves_opus1029_20261122/hybrid/checkpoint_40m.json>) · [Wave 1 原赛](<part2_full_mode/audit/three_waves_20261120/wave1_40m_settled/matches.json>) · [S1d 准入实测](<part2_full_mode/audit/three_waves_opus1029_20261122/admission_and_benchmarks.json>)。
+表中通关全部为 100 HP，超时均为 T240。各口径的差额只来自 Opus。制作组将 Opus 1029 行稿归入该节点，取 S1d 在同哈希基准地图上的准入实测，其余八席取原 Wave 1 对局。原墙钟快照稿 `opus_40m` 哈希前缀为 `47b78c89d95d`，续跑稿为 `d9239b39f242`。续跑精确时长缺少监考记录，画面使用「制作组裁定」标识。[机器可读节点表](../opus1029_re_eval/hybrid/checkpoint_40m.json) · [Wave 1 原赛](../three_waves/wave1_40m_settled/matches.json) · [S1d 准入实测](../opus1029_re_eval/admission_and_benchmarks.json)。
 
 ## Opus 防图实杀 · B13
 
@@ -92,4 +92,4 @@
 | Sol | 165 | 同一门三回合周期红炮，从 (35,2) 向下射中 (35,12) | M052 |
 | 混元 HY4 | 189 | T187 在 (34,4) 自放炸弹，T189 留在原地被炸死。引擎记自伤 50 | M058 |
 
-第二波也在原赛记录中计入 Neon T123（M057）、Sol T165（M056）和混元 T189（M058）三场实杀，核对到相同的致死位置与机关。B13 的四杀用第三波四条记录。混元的结算为阵亡，计入 Opus 守方实杀，画面可用 T187 放置至 T189 爆炸的三回合连续镜头。[实杀回放索引](<part2_full_mode/audit/three_waves_opus1029_20261122/hybrid/opus_defense_kills.json>) · [终局原始逐帧回放](<part2_full_mode/audit/three_waves_20261120/wave3_final_11seats/replays/tournament_results_full.json>)。
+第二波也在原赛记录中计入 Neon T123（M057）、Sol T165（M056）和混元 T189（M058）三场实杀，核对到相同的致死位置与机关。B13 的四杀用第三波四条记录。混元的结算为阵亡，计入 Opus 守方实杀，画面可用 T187 放置至 T189 爆炸的三回合连续镜头。[实杀回放索引](../opus1029_re_eval/hybrid/opus_defense_kills.json) · [公开三波去重回放包](../three_waves/all_unique_matches.jsonl.gz)（不是旧版终局逐帧包）。

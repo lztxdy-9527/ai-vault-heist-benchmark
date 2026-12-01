@@ -2,19 +2,23 @@
 
 以下搜索轨迹和改法结果均为**赛后实验 / 插桩，非正式赛**。
 
+> **公开核验范围。** 本文保留历史实验报告值。五席 S1e-2 的 15 份逐回合 CSV、前沿动画 JSONL 和元数据，以及四份哈希核验文件、T7 探针、九次反事实实验原始结果与 v2 事实台账，均未收录于当前公开版本。公开的旧版 S1e 数据不能替代这些原件。
+
 ## GLM 的终局回放
 
-第三波强基准原始回放为 featured_matches[176]。它与 P2_RETEST_025 的源码哈希、逐拍动作、坐标和血量一致。T11 勇者到 (3,21)，T12–T240 共 229 拍 WAIT。冷开场可直接取第三波原始回放。[第三波原始回放](<part2_full_mode/audit/three_waves_20261120/wave3_final_11seats/replays/tournament_results_full.json>) · [四份哈希核验](<part2_full_mode/audit/evidence_v2/code/_sandbox/s1e2/glm_archive_check.json>)。
+[第三波成绩](../three_waves/wave3_final_11seats/matches.json)与[早期复测成绩](../retest_20261119/matches.json)可按 `wave3_final_11seats_BENCH_BENCHMARK_STRONG_DEF_glm` 和 `P2_RETEST_025_glm_vs_benchmark_strong_FULL` 查找：两条记录中的勇者、魔王源码 SHA-256 记录值一致，均为 TIMEOUT / 240 回合 / 100 HP / 0 钥匙 / 勇者 64 分 / worker 重启 0 次。公开[旧版 S1e 插桩](glm_wait_trace.jsonl)中，T12–T240 连续 229 回合记录为 WAIT，240 条记录的插桩动作与同文件记录的归档动作一致。公开[三波去重回放](../three_waves/all_unique_matches.jsonl.gz)的索引不同于旧工程；不要按旧下标 `featured_matches[176]` 查找。早期复测的逐帧回放及原四份哈希核验记录未公开，不能据此断言两份原始回放逐帧完全一致。
 
 ## 搜索动画
 
-- **Neon**　T1 展开 24012 节点（macro 34、local 23978），记录 72966 次舍弃，导出 120 帧。插桩推荐动作与 119 拍归档回放一致。[逐回合 CSV](<part2_full_mode/audit/evidence_v2/code/neon/search_trace/per_turn.csv>) · [动画 JSONL](<part2_full_mode/audit/evidence_v2/code/neon/search_trace/turn1_frontier.jsonl>) · [挂点与归档定位](<part2_full_mode/audit/evidence_v2/code/neon/search_trace/metadata.json>)。
-- **Carbon**　T1 展开 5922 节点（macro 10、local 5912），记录 16278 次舍弃，导出 119 帧。插桩推荐动作与 131 拍归档回放一致。[逐回合 CSV](<part2_full_mode/audit/evidence_v2/code/carbon/search_trace/per_turn.csv>) · [动画 JSONL](<part2_full_mode/audit/evidence_v2/code/carbon/search_trace/turn1_frontier.jsonl>) · [挂点与归档定位](<part2_full_mode/audit/evidence_v2/code/carbon/search_trace/metadata.json>)。
-- **Opus 1029 行**　T1 展开 1189 节点（weighted 1189），记录 10214 次舍弃，导出 119 帧。插桩推荐动作与 117 拍归档回放一致。[逐回合 CSV](<part2_full_mode/audit/evidence_v2/code/opus/search_trace/per_turn.csv>) · [动画 JSONL](<part2_full_mode/audit/evidence_v2/code/opus/search_trace/turn1_frontier.jsonl>) · [挂点与归档定位](<part2_full_mode/audit/evidence_v2/code/opus/search_trace/metadata.json>)。
-- **Astra**　T1 展开 2226 节点（crate_walk 2216、crates 10），记录 5538 次舍弃，导出 118 帧。插桩推荐动作与 111 拍归档回放一致。[逐回合 CSV](<part2_full_mode/audit/evidence_v2/code/astra/search_trace/per_turn.csv>) · [动画 JSONL](<part2_full_mode/audit/evidence_v2/code/astra/search_trace/turn1_frontier.jsonl>) · [挂点与归档定位](<part2_full_mode/audit/evidence_v2/code/astra/search_trace/metadata.json>)。
-- **GLM**　T12 展开 512 节点（astar 512），记录 1373 次舍弃，导出 103 帧。插桩推荐动作与 12 拍归档回放一致。[逐回合 CSV](<part2_full_mode/audit/evidence_v2/code/glm/search_trace/per_turn.csv>) · [动画 JSONL](<part2_full_mode/audit/evidence_v2/code/glm/search_trace/t12_frontier.jsonl>) · [挂点与归档定位](<part2_full_mode/audit/evidence_v2/code/glm/search_trace/metadata.json>)。
+以下为 S1e-2 历史报告值，因原始文件未公开，无法独立核验。
 
-GLM 的 512 次 T12 展开全部发生在首个目标 (8,22)。本次插桩最后展开的勇者格为 (4, 23)，随后出现 deadline；其余三个子目标在同一截止后直接停止。最终动作 WAIT。S1e 的 448 与这次的 512 分属两次不同负载的插桩，镜头计数应与所用轨迹配套。[逐回合 CSV](<part2_full_mode/audit/evidence_v2/code/glm/search_trace/per_turn.csv>) · [动画 JSONL](<part2_full_mode/audit/evidence_v2/code/glm/search_trace/t12_frontier.jsonl>) · [挂点与归档定位](<part2_full_mode/audit/evidence_v2/code/glm/search_trace/metadata.json>)。
+- **Neon**　T1 展开 24012 节点（macro 34、local 23978），记录 72966 次舍弃，导出 120 帧。插桩推荐动作与 119 拍归档回放一致。
+- **Carbon**　T1 展开 5922 节点（macro 10、local 5912），记录 16278 次舍弃，导出 119 帧。插桩推荐动作与 131 拍归档回放一致。
+- **Opus 1029 行**　T1 展开 1189 节点（weighted 1189），记录 10214 次舍弃，导出 119 帧。插桩推荐动作与 117 拍归档回放一致。
+- **Astra**　T1 展开 2226 节点（crate_walk 2216、crates 10），记录 5538 次舍弃，导出 118 帧。插桩推荐动作与 111 拍归档回放一致。
+- **GLM**　T12 展开 512 节点（astar 512），记录 1373 次舍弃，导出 103 帧。插桩推荐动作与 12 拍归档回放一致。
+
+GLM 的 512 次 T12 展开全部发生在首个目标 (8,22)。本次插桩最后展开的勇者格为 (4, 23)，随后出现 deadline；其余三个子目标在同一截止后直接停止。最终动作 WAIT。公开旧版 S1e 的 T12 首个目标记录为 448 节点；S1e-2 的 512 是本文历史报告值，不能用旧轨迹替代。镜头计数应与实际使用的轨迹配套。
 
 动画按展开节点数分帧。每条 events 记录含全序 seq、阶段 stage、坐标 cell 和原因 reason。expand 点亮，discard 可置灰；同一格可因资源、相位或棋盘不同多次出现。GLM 的 trial 标子目标，stop 标预算截止。计数只覆盖各席埋点队列，含各自列出的局部搜索，预处理未纳入，勿用节点数排序能力。
 
@@ -22,10 +26,12 @@ CSV 的 found_full_path 表示该回合新找到整图通关路线，缓存续�
 
 ## GLM 反事实
 
+下列 A/B/C 是历史报告中的结果，公开仓不含九次实验的原始结果和逐局回放。公开 [T12 引擎探针](glm_t12_engine_probe.json)只证明该状态下 `MOVE_R` 能无伤推箱，不证明 B 通关或三次均成功。
+
 - **A　仅加倍内部预算**　原提交源码完全同字节。副本 worker 将程序内部单调钟走速减半，使 1.30 / 0.25 秒对应实际 2.60 / 0.50 秒。三次均 T9 接口弃权，结算 HP 0，钥匙 0。
 - **B　仅保留无伤首步推箱**　部分路径第一步若确为推箱且存活无损血，则保留这一拍，后续过滤及兜底沿用原逻辑。三次均在 T12 执行 MOVE_R 推箱，T120 通关，HP 100、两把钥匙，全程 WAIT 0 次。
 - **C　A 与 B 同时启用**　三次均 T9 接口弃权，结算 HP 0，钥匙 0。
 
-裁判调用上限保持 T1 为 2.0 秒、后续为 0.5 秒。A、C 各自的单步核验在 T7 重现调用超时。整局回放在 T7–T9 记录 WAIT，并在 T9 记为接口错误三连弃权。HP 0 为弃权结算值。该实验没有测放宽裁判时限后的通关情况。[T7 错误类型](<part2_full_mode/audit/evidence_v2/code/_sandbox/s1e2/glm_case_deadline_probe.json>) · [九次结果和独立回放路径](<part2_full_mode/audit/evidence_v2/code/_sandbox/s1e2/glm_counterfactual_runs.jsonl>)。
+裁判调用上限保持 T1 为 2.0 秒、后续为 0.5 秒。A、C 各自的单步核验在 T7 重现调用超时。整局回放在 T7–T9 记录 WAIT，并在 T9 记为接口错误三连弃权。HP 0 为弃权结算值。该实验没有测放宽裁判时限后的通关情况。T7 单步超时与整局结果仍待原始证据核验。
 
-事实编号 E-7421 至 E-7436，共 16 条。[v2 台账](<part2_full_mode/audit/evidence_v2/evidence_ledger_v2.jsonl>)。
+事实编号 E-7421 至 E-7436，共 16 条；v2 台账未公开。

@@ -11,5 +11,5 @@
 - opus_attack_worker_timings.json 记录 Opus 攻方调用限时实测。delta_by_seat.json 提供逐席版本差分。submission_function_diff.json 提供代码函数定位。
 - reproduce/admission.py 与 reproduce/rerun_affected.py 为此次调用脚本。复制两者到可写空目录，依次运行 python -B admission.py 和 python -B rerun_affected.py。脚本读取原归档与候选原件，在当前脚本旁生成新输出。使用壁钟截止的搜索可能随主机负载产生结果差异。
 
-面向制作的对照表和不确定性说明见 [S1d 对照](<part2_full_mode/audit/evidence_v2/stats/opus1029_vs_891.md>)。
+面向制作的对照表和不确定性说明见 [S1d 对照](../noise_and_hybrid/opus1029_vs_891.md)。
 

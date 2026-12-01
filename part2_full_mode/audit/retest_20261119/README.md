@@ -9,7 +9,7 @@
 - **Hydrogen**只缩短展示用 `taunt`，维持正式入口的 40 字符校验。造图、自证与勇者算法保持原提交内容。
 - **豆包**通过模块加载。`build_dungeon` 在主图和回退图的最外圈写入 `W`，发卷明确要求 `T_W`。勇者正常上场，该魔王席使用 `BACKUP_FULL_01`，魔王分置 0。
 
-可从 [准入与 SHA-256](part2_full_mode/audit/retest_20261119/admissions.json) 找到每个复测副本。对照 [DeepSeek](part2_full_mode/audit/retest_20261119/submissions/deepseek/review.diff)、[GLM](part2_full_mode/audit/retest_20261119/submissions/glm/review.diff)、[混元 HY4](part2_full_mode/audit/retest_20261119/submissions/hunyuan/review.diff)、[豆包](part2_full_mode/audit/retest_20261119/submissions/doubao/review.diff) 和 [Hydrogen](part2_full_mode/audit/retest_20261119/submissions/hydrogen/review.diff) 的差异可复核本次的兼容处理。 [豆包外圈代码](part2_full_mode/exam_rooms/P2_11_doubao_vscode/submission.py:1003) · [发卷规则](part2_full_mode/exam_rooms/P2_11_doubao_vscode/RULES_FULL_v22.md:43)
+可从 [准入与 SHA-256](admissions.json) 找到每个复测副本。对照 [DeepSeek](submissions/deepseek/review.diff)、[GLM](submissions/glm/review.diff)、[混元 HY4](submissions/hunyuan/review.diff)、[豆包](submissions/doubao/review.diff) 和 [Hydrogen](submissions/hydrogen/review.diff) 的差异可复核本次的兼容处理。 [豆包外圈代码](../../exam_rooms/P2_11_doubao_vscode/submission.py#L1003) · [发卷规则](../../exam_rooms/P2_11_doubao_vscode/RULES_FULL_v22.md#L43)
 
 ## 对局与复盘
 
@@ -21,4 +21,4 @@
 
 42 局交叉赛有 18 局通关、23 局耗尽回合、1 局阵亡。SOL、Carbon、Hydrogen 的防图分别接战 6 名选手和 2 名基准勇者，均守住 8 局。91 份最终对局无 DQ，无 worker 重启。已逐局核对压缩回放与成绩记录，并重算七席原稿及复测副本的哈希。
 
-[复测脚本](part2_full_mode/audit/retest_20261119/run_retest.py) · [逐局成绩](part2_full_mode/audit/retest_20261119/matches.json) · [回放帧 JSONL（gzip）](part2_full_mode/audit/retest_20261119/replays.jsonl.gz)
+[复测脚本](run_retest.py) · [逐局成绩](matches.json) · 逐帧回放 `replays.jsonl.gz`（历史归档，未随公开版发布）
